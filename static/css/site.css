@@ -373,6 +373,45 @@ p {
 .coverage-list h2 {
   font-size:1.5rem
 }
+.coverage-entry {
+  --coverage-image-width:200px;
+  --coverage-gap:24px;
+  display:flow-root;
+  min-width:0;
+  overflow-wrap:anywhere
+}
+.coverage-link {
+  display:block;
+  text-decoration:none
+}
+.coverage-link h2 {
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:4px
+}
+.coverage-link:hover h2,.coverage-link:focus-visible h2 {
+  text-decoration-thickness:2px
+}
+.coverage-link:focus-visible {
+  outline:none
+}
+.coverage-link:focus-visible img,.coverage-link:focus-visible h2 {
+  outline:3px solid var(--olive);
+  outline-offset:4px
+}
+.coverage-thumbnail {
+  display:block;
+  float:left;
+  width:var(--coverage-image-width);
+  height:auto;
+  border-radius:3px
+}
+.coverage-link h2,.coverage-summary {
+  margin-left:calc(var(--coverage-image-width) + var(--coverage-gap))
+}
+.coverage-summary p:last-child {
+  margin-bottom:0
+}
 .timeline {
   max-width:860px
 }
@@ -676,12 +715,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
     min-height:210px;
     padding:24px
   }
+  .coverage-thumbnail {
+    float:none;
+    width:min(100%,320px);
+    margin-bottom:16px
+  }
+  .coverage-link h2,.coverage-summary {
+    margin-left:0
+  }
   .timeline article {
-    grid-template-columns:75px minmax(0,1fr);
-    gap:14px
+    grid-template-columns:46px minmax(0,1fr);
+    gap:12px
   }
   .timeline article>div {
-    padding-left:18px
+    padding-left:16px
   }
   .timeline-date {
     font-size:.8rem

@@ -1,0 +1,11 @@
+{{- $page := .page -}}
+<div class="coverage-entry">
+<a class="coverage-link" href="{{ $page.RelPermalink }}">
+{{ partial "coverage-thumbnail.html" (dict "page" $page "sizes" .sizes) }}
+<h2>{{ $page.Title }}</h2>
+</a>
+<div class="coverage-summary">
+<p>{{ $page.Description }}</p>
+{{ with .metadata }}<p class="metadata">{{ . }}</p>{{ end }}
+</div>
+</div>

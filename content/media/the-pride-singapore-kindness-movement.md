@@ -2,6 +2,7 @@
 title: The Pride / Singapore Kindness Movement
 description: A profile piece on the work behind Project Stable Staples and the communities it served.
 weight: 60
+thumbnailCrop: [190, 564, 900, 500]
 ---
 
 ![Screenshot of The Pride article](/screenshots/kindness-sg-circuit-breaker.png)
