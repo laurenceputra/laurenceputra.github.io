@@ -1,15 +1,19 @@
 ---
 title: "AI 需要经、法、术、器，不只是更强模型"
+titleLang: zh-Hans
 description: "AI changes leverage, not the logic of judgment. Chinese-first post with a separate English companion version."
 date: 2026-05-06
 tags: ["AI", "strategy", "Chinese classics", "judgment"]
 aliases: ["/blog/sunzi-daodejing-ai-operating-logic/"]
 illustration:
   src: /images/illustrations/principles-methods-practice-tools.webp
+  altLang: en
   alt: "Conceptual illustration of layered building blocks, a compass, and a hand tool"
 ---
 
-[中文正文](#中文正文) | [English companion](#english-companion)
+{{< lang-link "zh-Hans" "中文正文" "#中文正文" >}} | [English companion](#english-companion)
+
+{{< lang-block "zh-Hans" >}}
 
 ## 中文正文
 
@@ -277,6 +281,8 @@ AI 系统也该这样。 不同地形，不同工具。 不同重要性，不同
 ## 最后
 
 把经放在器前面。 先写法，再追输出。 先设计术，再加工具。 把智能花在真正值得它的地方。 足够了，就停。
+
+{{< lang-block >}}
 
 ## English companion
 

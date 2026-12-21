@@ -1,8 +1,10 @@
-<article class="essay-row" data-tags="{{ delimit .page.Params.tags "|" }}">{{ partial "thumbnail.html" (dict "page" .page "sizes" .sizes) }}<div>
-<h2>
-<a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a>
-</h2>
-<p class="metadata">{{ .page.Date.Format "2 Jan 2006" }} · {{ .page.ReadingTime }} min read{{ with .page.Params.tags }} · {{ delimit . ", " }}{{ end }}</p>
+<article class="essay-row">
+<a class="essay-link" href="{{ .page.RelPermalink }}" aria-labelledby="essay-title-{{ .page.File.UniqueID }}"{{ with .page.Params.titleLang }} lang="{{ . }}"{{ end }}>
+{{ partial "thumbnail.html" (dict "page" .page "sizes" .sizes) }}
+<h2 id="essay-title-{{ .page.File.UniqueID }}">{{ .page.Title }}</h2>
+</a>
+<div class="essay-summary">
+<p class="metadata">{{ .page.Date.Format "2 Jan 2006" }} · {{ .page.ReadingTime }} min read{{ with .page.Params.tags }}<span class="essay-tags"> · {{ delimit . ", " }}</span>{{ end }}</p>
 <p>{{ .page.Description }}</p>
 </div>
 </article>
