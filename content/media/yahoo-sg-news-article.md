@@ -2,6 +2,7 @@
 title: Yahoo SG News on my early engineering career
 description: Coverage of my software engineering path and early career development.
 weight: 70
+thumbnailCrop: [128, 3154, 640, 355]
 ---
 
 ![Screenshot of Yahoo SG News article](/screenshots/yahoo-sp-group-developer-career.png)

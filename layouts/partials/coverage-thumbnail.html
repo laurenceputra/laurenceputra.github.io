@@ -1,0 +1,28 @@
+{{- $page := .page -}}
+{{- $src := $page.Params.thumbnail -}}
+{{- if not $src -}}
+  {{- with findRE `!\[[^\]]*\]\((/[^)]+)\)` $page.RawContent 1 -}}
+    {{- $src = replaceRE `.*\]\(([^)]+)\).*` "$1" (index . 0) -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $src -}}
+  {{- errorf "Missing coverage thumbnail for %s" $page.Path -}}
+{{- else -}}
+  {{- $path := strings.TrimPrefix "/" $src -}}
+  {{- $image := resources.FromString $path (readFile (printf "static/%s" $path)) -}}
+  {{- with $page.Params.thumbnailCrop -}}
+    {{- /* [x, y, width, height] in source pixels. Overlay the source at that offset in a crop-sized canvas. */ -}}
+    {{- $canvas := $image.Crop (printf "%dx%d TopLeft" (index . 2) (index . 3)) -}}
+    {{- $image = $canvas.Filter (images.Overlay $image (mul -1 (index . 0)) (mul -1 (index . 1))) -}}
+  {{- end -}}
+  {{- $fallback := $image.Resize "200x webp q80" -}}
+  {{- $srcset := slice -}}
+  {{- range slice 200 320 400 640 -}}
+    {{- if le . $image.Width -}}
+      {{- $variant := $image.Resize (printf "%dx webp q80" .) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $variant.RelPermalink $variant.Width) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* Decorative: the adjacent title in the same link supplies its accessible name. */ -}}
+  <img class="coverage-thumbnail" src="{{ $fallback.RelPermalink }}" alt="" width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" srcset="{{ delimit $srcset ", " }}" sizes="{{ .sizes }}" loading="lazy" decoding="async">
+{{- end -}}

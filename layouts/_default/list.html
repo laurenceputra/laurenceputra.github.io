@@ -17,15 +17,8 @@
 </div>
 <div class="page-content substantive">{{ .Content }}</div>{{ else if eq .Section "media" }}{{ $mediaFormats := dict "channel8-interview" "Video interview" "cna-interview" "Video interview" "we-are-majulah-feature" "Video" "paypal-newsroom-feature" "Video / newsroom feature" "project-lionheart" "Storytelling feature" "the-pride-singapore-kindness-movement" "Article / feature" "yahoo-sg-news-article" "Article / feature" "github-profile" "Public profile" "linkedin-profile" "Public profile" }}
 <div class="coverage-list">{{ range .Pages }}<article>
-<h2>
-<a href="{{ .RelPermalink }}">{{ .Title }}</a>
-</h2>
-<p>{{ .Description }}</p>
-<p class="metadata">{{ with index $mediaFormats .File.ContentBaseName }}{{ . }}{{ else }}Coverage{{ end }}{{ if not .Date.IsZero }} · {{ .Date.Format "2 Jan 2006" }}{{ end }}</p>
+{{ $metadata := default "Coverage" (index $mediaFormats .File.ContentBaseName) }}{{ if not .Date.IsZero }}{{ $metadata = printf "%s · %s" $metadata (.Date.Format "2 Jan 2006") }}{{ end }}
+{{ partial "coverage-entry.html" (dict "page" . "metadata" $metadata "sizes" "(max-width: 767px) min(320px, calc(100vw - 36px)), 200px") }}
 </article>{{ end }}</div>{{ else if eq .Section "awards" }}<div class="timeline">{{ range slice (dict "path" "/awards/voice-of-loving-kindness" "year" "2022") (dict "path" "/awards/nus-outstanding-young-alumni" "year" "2021") (dict "path" "/awards/president-volunteerism-award" "year" "2020") (dict "path" "/awards/nus-computing-outstanding-young-alumni" "year" "2020") }}<article>
-<p class="timeline-date">{{ .year }}</p>{{ with site.GetPage .path }}<div>
-<h2>
-<a href="{{ .RelPermalink }}">{{ .Title }}</a>
-</h2>
-<p>{{ .Description }}</p>
-</div>{{ end }}</article>{{ end }}</div>{{ else }}<div class="page-content">{{ .Content }}</div>{{ end }}{{ if and (ne .Section "ideas") (ne .Section "advisory") }}{{ partial "connect.html" . }}{{ end }}</div>{{ end }}
+<p class="timeline-date">{{ .year }}</p>{{ with site.GetPage .path }}
+{{ partial "coverage-entry.html" (dict "page" . "sizes" "(max-width: 767px) min(320px, calc(100vw - 110px)), 200px") }}{{ end }}</article>{{ end }}</div>{{ else }}<div class="page-content">{{ .Content }}</div>{{ end }}{{ if and (ne .Section "ideas") (ne .Section "advisory") }}{{ partial "connect.html" . }}{{ end }}</div>{{ end }}
