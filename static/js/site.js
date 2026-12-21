@@ -24,3 +24,14 @@ if (toc) {
   update();
   mobile.addEventListener('change', update);
 }
+
+const sidebar = document.querySelector('.article-sidebar');
+if (sidebar && 'ResizeObserver' in window) {
+  const updateSticky = () => {
+    const inset = parseFloat(getComputedStyle(sidebar).top);
+    sidebar.classList.toggle('is-sticky', sidebar.offsetHeight + 2 * inset <= window.innerHeight);
+  };
+  new ResizeObserver(updateSticky).observe(sidebar);
+  window.addEventListener('resize', updateSticky);
+  updateSticky();
+}

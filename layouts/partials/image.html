@@ -10,4 +10,4 @@
 {{- end -}}{{- end -}}
 {{- end -}}
 {{- $srcset = $srcset | append (printf "%s %dw" (.src | relURL) $config.Width) -}}
-<img class="{{ .class }}" src="{{ .src | relURL }}" alt="{{ .alt }}" width="{{ $config.Width }}" height="{{ $config.Height }}"{{ if gt (len $srcset) 1 }} srcset="{{ delimit $srcset ", " }}" sizes="{{ default "100vw" .sizes }}"{{ end }} decoding="async"{{ if not .eager }} loading="lazy"{{ end }}>
+<img{{ with .altLang }} lang="{{ . }}"{{ end }} class="{{ .class }}" src="{{ .src | relURL }}" alt="{{ .alt }}" width="{{ $config.Width }}" height="{{ $config.Height }}"{{ if gt (len $srcset) 1 }} srcset="{{ delimit $srcset ", " }}" sizes="{{ default "100vw" .sizes }}"{{ end }} decoding="async"{{ if not .eager }} loading="lazy"{{ end }}>

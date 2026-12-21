@@ -1,5 +1,5 @@
 {{- $page := .page -}}
-{{- with $page.Params.illustration -}}{{ partial "image.html" (dict "src" .src "alt" .alt "class" "thumbnail conceptual-art" "sizes" $.sizes) }}{{- else -}}
+{{- with $page.Params.illustration -}}{{ partial "image.html" (dict "src" .src "alt" .alt "altLang" .altLang "class" "thumbnail conceptual-art" "sizes" $.sizes) }}{{- else -}}
 {{- $matches := findRE `!\[[^\]]*\]\(([^)]+)\)` $page.RawContent 1 -}}
 {{- if $matches -}}
 {{- $src := replaceRE `.*\]\(([^)]+)\).*` "$1" (index $matches 0) -}}
