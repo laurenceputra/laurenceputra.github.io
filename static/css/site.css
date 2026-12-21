@@ -256,28 +256,6 @@ p {
 .substantive {
   margin-top:48px
 }
-.filters {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:30px 0
-}
-.filter {
-  border:1px solid var(--stone);
-  background:transparent;
-  color:var(--charcoal);
-  padding:9px 16px;
-  min-height:44px;
-  border-radius:3px;
-  cursor:pointer;
-  font:inherit;
-  font-size:.85rem
-}
-.filter.active {
-  background:var(--olive);
-  color:var(--cream);
-  border-color:var(--olive)
-}
 .essay-row {
   display:grid;
   grid-template-columns:260px minmax(0,1fr);
@@ -333,23 +311,6 @@ p {
   margin:auto;
   text-align:center
 }
-.process {
-  list-style:none;
-  padding:0;
-  margin:32px 0
-}
-.process li {
-  display:flex;
-  gap:20px;
-  align-items:center;
-  margin:18px 0;
-  min-height:44px
-}
-.process span {
-  color:var(--olive);
-  font-size:1.7rem;
-  width:34px
-}
 .about-intro {
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -372,22 +333,6 @@ p {
 .anchor-nav small {
   display:block;
   color:#55594f
-}
-.featured-media {
-  display:block;
-  max-width:800px;
-  text-decoration:none;
-  color:var(--charcoal);
-  margin-bottom:40px
-}
-.media-image {
-  display:block;
-  width:100%;
-  height:auto;
-  max-height:420px;
-  object-fit:cover;
-  margin-bottom:24px;
-  border-radius:3px
 }
 .coverage-list {
   max-width:800px
@@ -643,7 +588,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
     height:390px
   }
   .home-hero .portrait {
-    height:400px
+    height:clamp(260px, 75vw, 320px);
+    object-position:center top
   }
   .work-row {
     grid-template-columns:1fr;
@@ -778,9 +724,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
 .essay-row .thumbnail.conceptual-art { height: auto; }
 .advisory-visual { margin: 0 0 2rem; padding: 0; }
 .advisory-art { display: block; width: 100%; height: auto; }
-.community-illustration { margin: 0; min-width: 0; width: 100%; }
-.community-illustration img { display: block; width: 100%; height: auto; }
-.advisory-visual figcaption, .community-illustration figcaption { font-size: .82rem; color: #55594f; margin-top: .5rem; }
+.advisory-visual figcaption { font-size: .82rem; color: #55594f; margin-top: .5rem; }
 
 .award-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; align-items: start; }
 .award-gallery p { margin: 0; }

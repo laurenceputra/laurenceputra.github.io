@@ -17,25 +17,6 @@ if (toggle && nav) {
   });
 }
 
-const filters = document.querySelector('.filters');
-if (filters) {
-  filters.hidden = false;
-  filters.addEventListener('click', event => {
-    const button = event.target.closest('[data-filter]');
-    if (!button) return;
-    filters.querySelectorAll('button').forEach(item => {
-      item.classList.toggle('active', item === button);
-      item.setAttribute('aria-pressed', String(item === button));
-    });
-    let count = 0;
-    document.querySelectorAll('.essay-list .essay-row').forEach(row => {
-      row.hidden = !!button.dataset.filter && !row.dataset.tags.split('|').includes(button.dataset.filter);
-      if (!row.hidden) count++;
-    });
-    document.querySelector('#filter-status').textContent = count + (count === 1 ? ' essay shown' : ' essays shown');
-  });
-}
-
 const toc = document.querySelector('.toc');
 if (toc) {
   const mobile = matchMedia('(max-width: 767px)');
